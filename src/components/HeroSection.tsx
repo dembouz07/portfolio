@@ -1,110 +1,156 @@
-import React from 'react';
-import { ArrowDown, Github as GitHub, Linkedin, Mail } from 'lucide-react';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+} from 'lucide-react';
+import TechConstellation from './TechConstellation';
 
 interface HeroSectionProps {
   isDarkMode: boolean;
 }
 
-const HeroSection: React.FC<HeroSectionProps> = ({ isDarkMode }) => {
+export default function HeroSection({ isDarkMode }: HeroSectionProps) {
   return (
-    <section 
-      id="home" 
-      className={`min-h-screen flex items-center justify-center relative ${
-        isDarkMode ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-900'
-      }`}
+    <section
+      id="home"
+      data-theme={isDarkMode ? 'dark' : 'light'}
+      className="hero-tech-shell relative flex min-h-screen items-center overflow-hidden pb-14 pt-28 lg:pt-24"
     >
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-blue-500/10 to-transparent"></div>
-        <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500/10 rounded-full filter blur-3xl animate-blob"></div>
-        <div className="absolute bottom-20 right-10 w-80 h-80 bg-blue-500/10 rounded-full filter blur-3xl animate-blob" style={{ animationDelay: '4s' }}></div>
-      </div>
+      <TechConstellation />
 
-      <div className="max-w-7xl mx-auto mt-8 px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row items-center gap-8">
-          <div className="md:w-1/2">
-            <h2 className={`text-xl font-medium mt-8 mb-2 animate-fade-in-up ${isDarkMode ? 'text-blue-400' : 'text-blue-600'}`} style={{ animationFillMode: 'both', animationDelay: '0.1s' }}>
-              Bonjour, je suis
-            </h2>
-            <h1 className="text-5xl md:text-4xl font-bold mb-4 animate-fade-in-up" style={{ animationFillMode: 'both', animationDelay: '0.25s' }}>
-              Ousseynou Faye
+      <div className="page-container relative z-10">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">
+          <div>
+            <div
+              className="mb-7 inline-flex items-center gap-3 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.12em]"
+              style={{ borderColor: 'var(--line)', background: 'var(--surface)', color: 'var(--muted)' }}
+            >
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ background: 'var(--accent)', animation: 'pulseDot 2.3s ease-in-out infinite' }}
+              />
+              Disponible pour de nouveaux défis
+            </div>
+
+            <p className="eyebrow mb-5">01 · Bonjour, moi c’est Ousseynou</p>
+            <h1 className="display-font max-w-3xl text-[clamp(3.35rem,6.2vw,6.1rem)] font-extrabold leading-[0.94]">
+              Je construis le
+              <span className="block" style={{ color: 'var(--accent)' }}>
+                cloud qui tient.
+              </span>
             </h1>
-            <h3 className="text-2xl md:text-3xl font-semibold mb-6 animate-fade-in-up" style={{ animationFillMode: 'both', animationDelay: '0.4s' }}>
-              Developpeur DevOps & Cloud AWS
-            </h3>
-            <p className={`text-lg mb-8 max-w-lg animate-fade-in-up ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`} style={{ animationFillMode: 'both', animationDelay: '0.55s' }}>
-              J'automatise, déploie et fiabilise les infrastructures dans le cloud. Spécialisé en DevOps et Cloud AWS, je mets en place des pipelines CI/CD, conteneurise les applications et industrialise le provisionnement avec l'Infrastructure as Code. Mon objectif : accélérer les livraisons tout en garantissant des plateformes scalables, sécurisées et résilientes.            </p>
-            
-            <div className="flex gap-6 mb-8 animate-fade-in-up" style={{ animationFillMode: 'both', animationDelay: '0.7s' }}>
-              <a 
+
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed sm:text-xl" style={{ color: 'var(--muted)' }}>
+              Développeur <strong style={{ color: 'var(--text)' }}>DevOps & Cloud AWS</strong> à Dakar.
+              J’automatise les livraisons et conçois des infrastructures sécurisées,
+              observables et prêtes à évoluer.
+            </p>
+
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href="#projects" className="button-primary">
+                Découvrir mes projets
+                <ArrowDownRight size={19} />
+              </a>
+              <a href="#contact" className="button-secondary">
+                Me contacter
+                <ArrowUpRight size={18} />
+              </a>
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <span className="mr-1 text-xs font-bold uppercase tracking-[0.14em]" style={{ color: 'var(--muted)' }}>
+                Retrouvez-moi
+              </span>
+              <a
                 href="https://github.com/dembouz07/"
-                className={`hover:opacity-80 transition-opacity ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="icon-button"
                 aria-label="GitHub"
               >
-                <GitHub size={24} />
+                <Github size={18} />
               </a>
-              <a 
+              <a
                 href="https://www.linkedin.com/in/ousseynou-faye-489725325/"
-                className={`hover:opacity-80 transition-opacity ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="icon-button"
                 aria-label="LinkedIn"
               >
-                <Linkedin size={24} />
+                <Linkedin size={18} />
               </a>
-              <a 
-                href="ousinfaye4@gmail.com"
-                className={`hover:opacity-80 transition-opacity ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}
-                aria-label="Email"
-              >
-                <Mail size={24} />
+              <a href="mailto:ousinfaye4@gmail.com" className="icon-button" aria-label="E-mail">
+                <Mail size={18} />
               </a>
-            </div>
-            
-            <div className="flex gap-4 animate-fade-in-up" style={{ animationFillMode: 'both', animationDelay: '0.85s' }}>
-              <a 
-                href="#projects"
-                className={`px-6 py-2 rounded-md font-medium transition-colors ${
-                  isDarkMode 
-                    ? 'bg-blue-600 hover:bg-blue-700 text-white' 
-                    : 'bg-blue-500 hover:bg-blue-600 text-white'
-                }`}
-              >
-                Projets
-              </a>
-              <a 
-                href="#contact" 
-                className={`px-6 py-2 rounded-md font-medium transition-colors ${
-                  isDarkMode 
-                    ? 'bg-transparent border border-gray-600 hover:bg-gray-800 text-white' 
-                    : 'bg-transparent border border-gray-300 hover:bg-gray-100 text-gray-900'
-                }`}
-              >
-                Contacter Moi
-              </a>
+              <span className="ml-2 inline-flex items-center gap-2 text-sm font-medium" style={{ color: 'var(--muted)' }}>
+                <MapPin size={16} style={{ color: 'var(--accent)' }} />
+                Dakar, Sénégal
+              </span>
             </div>
           </div>
-          
-          <div className="md:w-1/2 flex justify-center">
-            <div className="w-72 h-72 rounded-full overflow-hidden border-4 border-white shadow-xl animate-float hover:scale-105 transition-transform duration-500">
-              <img 
-                src="/assets/ouz.jpeg"
-                alt="Ousseynou Faye" 
-                className="w-full h-full object-cover"
-              />
+
+          <div className="relative mx-auto w-full max-w-[510px]">
+            <div
+              className="absolute -inset-7 rounded-[3rem] opacity-60 blur-2xl"
+              style={{ background: 'linear-gradient(135deg, var(--accent-soft), transparent 55%, rgba(120,86,255,.12))' }}
+            />
+            <div
+              className="relative overflow-hidden rounded-[2.25rem] border p-2"
+              style={{ borderColor: 'var(--line)', background: 'var(--surface)', boxShadow: 'var(--shadow)' }}
+            >
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.8rem]">
+                <img
+                  src="/assets/ouz.jpeg"
+                  alt="Portrait d’Ousseynou Faye"
+                  className="h-full w-full object-cover object-[center_30%] transition-transform duration-700 hover:scale-[1.025]"
+                  fetchPriority="high"
+                />
+                <div
+                  className="absolute inset-x-0 bottom-0 h-2/5"
+                  style={{ background: 'linear-gradient(to top, rgba(5,14,12,.72), transparent)' }}
+                />
+                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
+                  <div>
+                    <p className="display-font text-xl font-extrabold">Ousseynou Faye</p>
+                    <p className="text-sm text-white/70">DevOps · AWS · Full Stack</p>
+                  </div>
+                  <span className="hero-status-mark" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <a 
-            href="#about" 
-            className={isDarkMode ? 'text-gray-300' : 'text-gray-700'}
-            aria-label="Scroll down"
-          >
-            <ArrowDown size={32} />
-          </a>
+
+        <div
+          className="mt-20 grid grid-cols-2 border-y md:grid-cols-4"
+          style={{ borderColor: 'var(--line)' }}
+        >
+          {[
+            ['4+', 'années dans l’IT'],
+            ['8', 'projets présentés'],
+            ['3', 'challenges majeurs'],
+            ['100%', 'orienté fiabilité'],
+          ].map(([value, label], index) => (
+            <div
+              key={label}
+              className={`py-5 text-center md:py-6 ${index < 3 ? 'md:border-r' : ''} ${
+                index % 2 === 0 ? 'border-r md:border-r' : ''
+              } ${index < 2 ? 'border-b md:border-b-0' : ''}`}
+              style={{ borderColor: 'var(--line)' }}
+            >
+              <p className="display-font text-2xl font-extrabold sm:text-3xl" style={{ color: 'var(--accent)' }}>{value}</p>
+              <p className="mt-1 text-xs font-semibold sm:text-sm" style={{ color: 'var(--muted)' }}>{label}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}

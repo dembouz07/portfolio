@@ -1,79 +1,116 @@
-import React from 'react';
-import { Download } from 'lucide-react';
+import { CheckCircle2, CloudCog, Download, GitBranch, ShieldCheck } from 'lucide-react';
+import { useInView } from '../hooks/useInView';
+import SectionTechOrbit from './SectionTechOrbit';
 
 interface AboutSectionProps {
   isDarkMode: boolean;
 }
 
-const AboutSection: React.FC<AboutSectionProps> = ({ isDarkMode }) => {
+const expertise = [
+  {
+    icon: GitBranch,
+    title: 'Livraison continue',
+    text: 'Des pipelines CI/CD lisibles, rapides et fiables, de la validation au déploiement.',
+  },
+  {
+    icon: CloudCog,
+    title: 'Infrastructure Cloud',
+    text: 'Des environnements AWS automatisés avec Terraform, Ansible et une approche IaC.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Fiabilité & sécurité',
+    text: 'Observabilité, résilience et bonnes pratiques intégrées dès la conception.',
+  },
+];
+
+export default function AboutSection({ isDarkMode }: AboutSectionProps) {
+  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.1 });
+
   return (
-    <section 
-      id="about" 
-      className={`py-20 ${isDarkMode ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'}`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className={`text-3xl md:text-4xl font-bold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-            À propos de moi
-          </h2>
-          <div className={`w-24 h-1 mx-auto rounded ${isDarkMode ? 'bg-blue-500' : 'bg-blue-600'}`}></div>
-        </div>
-        
-        <div className="flex flex-col md:flex-row gap-12 items-center">
-          <div className="md:w-1/2">
-            <div className="relative">
-              <div className={`absolute inset-0 rounded-lg transform translate-x-3 translate-y-3 ${isDarkMode ? 'bg-blue-500' : 'bg-blue-400'}`}></div>
-              <img 
-                src="/assets/ouz.jpeg"
-                alt="Working at desk" 
-                className="relative rounded-lg z-10"
-              />
+    <section id="about" data-theme={isDarkMode ? 'dark' : 'light'} className="section-shell section-soft overflow-hidden">
+      <SectionTechOrbit variant="about" side="right" index="02" />
+      <div ref={ref} className={`page-container relative z-10 reveal ${inView ? 'is-visible' : ''}`}>
+        <div className="grid gap-14 lg:grid-cols-[.88fr_1.12fr] lg:items-start lg:gap-20">
+          <div className="lg:sticky lg:top-28">
+            <p className="eyebrow">À propos</p>
+            <h2 className="section-heading">
+              Du code à la production,
+              <span style={{ color: 'var(--accent)' }}> je relie les mondes.</span>
+            </h2>
+            <p className="section-intro">
+              Mon parcours de développeur full stack me permet de comprendre les besoins
+              applicatifs avant de concevoir l’infrastructure qui les porte.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="https://www.cv.fr/d/7fjw9ESx1YVFpMS0Jr1Acj/view"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button-primary"
+              >
+                <Download size={18} />
+                Consulter mon CV
+              </a>
+              <a href="mailto:ousinfaye4@gmail.com" className="button-secondary">
+                Écrire un e-mail
+              </a>
             </div>
           </div>
-          
-          <div className="md:w-1/2">
-            <h3 className="text-2xl font-semibold mb-4">
-              Mon Parcours
-            </h3>
-            <p className={`mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-              Avec plus de 4 ans d’expérience dans l’IT, je me suis orienté vers le DevOps et le Cloud AWS, où j’ai développé une expertise sur l’automatisation, le déploiement continu et l’exploitation d’infrastructures fiables. Je m’appuie sur des méthodologies agiles, notamment Scrum, pour assurer une livraison rapide et de qualité des projets.<br/>
-              Passionné par la culture DevOps, je m’investis continuellement dans l’apprentissage des pratiques d’automatisation, d’observabilité et de sécurité, afin de fiabiliser et d’accélérer le cycle de vie des applications.            </p>
-            <p className={`mb-6 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-              Mon parcours a débuté dans le développement logiciel (Front-End, Back-End puis Full Stack), une base solide qui me permet aujourd’hui de mieux comprendre les besoins des équipes de développement et de construire des chaînes de livraison adaptées. J’ai ensuite évolué vers le DevOps et le Cloud : conception de pipelines CI/CD, conteneurisation avec Docker et Kubernetes, Infrastructure as Code avec Terraform et Ansible, et déploiement de plateformes sur AWS.<br/>
 
-              Aujourd’hui, je suis capable de collaborer efficacement au sein d’équipes pluridisciplinaires, d’automatiser le provisionnement et le déploiement des environnements, et de garantir des infrastructures cloud scalables, sécurisées et résilientes, alignées sur les exigences des entreprises.            </p>
-            
-            <div className="grid grid-cols-2 gap-4 mb-8">
-              <div>
-                <h4 className={`font-semibold mb-2 ${isDarkMode ? 'text-gray-200' : 'text-gray-800'}`}>Name:</h4>
-                <p className={isDarkMode ? 'text-gray-300' : 'text-gray-600'}>Ousseynou Faye</p>
-              </div>
-              <div>
-                <h4 className={`font-semibold mb-2 ${isDarkMode ? 'text-gray-200' : 'text-gray-800'}`}>Email:</h4>
-                <p className={isDarkMode ? 'text-gray-300' : 'text-gray-600'}>ousinfaye4@gmail.com</p>
-              </div>
-              <div>
-                <h4 className={`font-semibold mb-2 ${isDarkMode ? 'text-gray-200' : 'text-gray-800'}`}>Ville:</h4>
-                <p className={isDarkMode ? 'text-gray-300' : 'text-gray-600'}>Dakar, Sénégal</p>
+          <div>
+            <div className="glass-card rounded-[2rem] p-6 sm:p-9">
+              <p className="text-lg leading-relaxed sm:text-xl" style={{ color: 'var(--text)' }}>
+                Avec plus de <strong>4 ans d’expérience dans l’IT</strong>, j’ai commencé par le
+                développement front-end, back-end puis full stack. Cette base me permet aujourd’hui
+                de créer des chaînes de livraison réellement adaptées aux équipes produit.
+              </p>
+              <p className="mt-5 leading-relaxed" style={{ color: 'var(--muted)' }}>
+                Je me suis spécialisé en DevOps et Cloud AWS : conteneurisation, automatisation,
+                Infrastructure as Code et exploitation de plateformes scalables. J’aime rendre les
+                systèmes complexes plus simples à déployer, comprendre et maintenir.
+              </p>
+
+              <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                {['Dakar, Sénégal', 'Français', 'Agile / Scrum'].map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-2 rounded-xl border px-3 py-3 text-sm font-semibold"
+                    style={{ borderColor: 'var(--line)', background: 'var(--accent-soft)' }}
+                  >
+                    <CheckCircle2 size={17} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+                    {item}
+                  </div>
+                ))}
               </div>
             </div>
-            
-            <a 
-              href="https://www.cv.fr/d/7fjw9ESx1YVFpMS0Jr1Acj/view"
-              className={`inline-flex items-center px-6 py-3 rounded-md font-medium transition-colors ${
-                isDarkMode 
-                  ? 'bg-blue-600 hover:bg-blue-700 text-white' 
-                  : 'bg-blue-500 hover:bg-blue-600 text-white'
-              }`}
-            >
-              <Download size={18} className="mr-2" />
-              Telecharger CV
-            </a>
+
+            <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              {expertise.map(({ icon: Icon, title, text }, index) => (
+                <article
+                  key={title}
+                  className="interactive-card rounded-2xl border p-5"
+                  style={{
+                    borderColor: 'var(--line)',
+                    background: 'var(--surface)',
+                    transitionDelay: `${index * 90}ms`,
+                  }}
+                >
+                  <div
+                    className="grid h-11 w-11 place-items-center rounded-xl"
+                    style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
+                  >
+                    <Icon size={21} />
+                  </div>
+                  <h3 className="display-font mt-5 text-base font-extrabold">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{text}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default AboutSection;
+}

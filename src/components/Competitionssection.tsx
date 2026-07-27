@@ -1,238 +1,128 @@
-import React, { useState } from 'react';
-import { Trophy, Award, Calendar, Users, ExternalLink, Medal, Star } from 'lucide-react';
-import { competitions } from '../data/Competitions.ts';
+import { Award, CalendarDays, Check, ExternalLink, Trophy, Users } from 'lucide-react';
+import { competitions } from '../data/Competitions';
+import { useInView } from '../hooks/useInView';
+import SectionTechOrbit from './SectionTechOrbit';
 
 interface CompetitionsSectionProps {
-    isDarkMode: boolean;
+  isDarkMode: boolean;
 }
 
-const CompetitionsSection: React.FC<CompetitionsSectionProps> = ({ isDarkMode }) => {
-    const [activeFilter, setActiveFilter] = useState<string | null>(null);
-
-    const filteredCompetitions = activeFilter
-        ? competitions.filter(comp => comp.category === activeFilter)
-        : competitions;
-
-    const getRankIcon = (rank: string) => {
-        if (rank.includes('1') || rank.toLowerCase().includes('first') || rank.toLowerCase().includes('or')) {
-            return <Trophy className="text-yellow-500" size={24} />;
-        } else if (rank.includes('2') || rank.toLowerCase().includes('argent')) {
-            return <Medal className="text-gray-400" size={24} />;
-        } else if (rank.includes('3') || rank.toLowerCase().includes('bronze')) {
-            return <Medal className="text-amber-700" size={24} />;
-        }
-        return <Award className={isDarkMode ? 'text-blue-400' : 'text-blue-600'} size={24} />;
-    };
-
-    return (
-        <section
-            id="competitions"
-            className={`py-20 ${isDarkMode ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'}`}
-        >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Header */}
-                <div className="text-center mb-16">
-                    <h2 className={`text-3xl md:text-4xl font-bold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-                        Concours & Hackathons
-                    </h2>
-                    <div className={`w-24 h-1 mx-auto rounded ${isDarkMode ? 'bg-blue-500' : 'bg-blue-600'}`}></div>
-                    <p className={`mt-4 max-w-2xl mx-auto ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                        Mes participations et réussites dans diverses compétitions de développement et hackathons.
-                    </p>
-                </div>
-
-                {/* Filters */}
-                <div className="flex flex-wrap justify-center gap-3 mb-12">
-                    <button
-                        onClick={() => setActiveFilter(null)}
-                        className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 ${
-                            activeFilter === null
-                                ? (isDarkMode ? 'bg-blue-600 text-white shadow-lg' : 'bg-blue-500 text-white shadow-lg')
-                                : (isDarkMode ? 'bg-gray-700 text-gray-300 hover:bg-gray-600' : 'bg-gray-200 text-gray-700 hover:bg-gray-300')
-                        }`}
-                    >
-                        Tous
-                    </button>
-
-                    <button
-                        onClick={() => setActiveFilter('hackathon')}
-                        className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 ${
-                            activeFilter === 'hackathon'
-                                ? (isDarkMode ? 'bg-blue-600 text-white shadow-lg' : 'bg-blue-500 text-white shadow-lg')
-                                : (isDarkMode ? 'bg-gray-700 text-gray-300 hover:bg-gray-600' : 'bg-gray-200 text-gray-700 hover:bg-gray-300')
-                        }`}
-                    >
-                        Hackathons
-                    </button>
-                    <button
-                        onClick={() => setActiveFilter('soutenance')}
-                        className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 ${
-                            activeFilter === 'soutenance'
-                                ? (isDarkMode ? 'bg-blue-600 text-white shadow-lg' : 'bg-blue-500 text-white shadow-lg')
-                                : (isDarkMode ? 'bg-gray-700 text-gray-300 hover:bg-gray-600' : 'bg-gray-200 text-gray-700 hover:bg-gray-300')
-                        }`}
-                    >
-                        Soutenance
-                    </button>
-                    <button
-                        onClick={() => setActiveFilter('concours')}
-                        className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 ${
-                            activeFilter === 'concours'
-                                ? (isDarkMode ? 'bg-blue-600 text-white shadow-lg' : 'bg-blue-500 text-white shadow-lg')
-                                : (isDarkMode ? 'bg-gray-700 text-gray-300 hover:bg-gray-600' : 'bg-gray-200 text-gray-700 hover:bg-gray-300')
-                        }`}
-                    >
-                        Concours
-                    </button>
-
-                    <button
-                        onClick={() => setActiveFilter('competition')}
-                        className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 ${
-                            activeFilter === 'competition'
-                                ? (isDarkMode ? 'bg-blue-600 text-white shadow-lg' : 'bg-blue-500 text-white shadow-lg')
-                                : (isDarkMode ? 'bg-gray-700 text-gray-300 hover:bg-gray-600' : 'bg-gray-200 text-gray-700 hover:bg-gray-300')
-                        }`}
-                    >
-                        Compétitions
-                    </button>
-                </div>
-
-                {/* Competitions Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {filteredCompetitions.map((competition) => (
-                        <div
-                            key={competition.id}
-                            className={`group relative overflow-hidden rounded-xl shadow-xl transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 ${
-                                isDarkMode ? 'bg-gray-700' : 'bg-white'
-                            }`}
-                        >
-                            {/* Image avec overlay gradient */}
-                            <div className="relative h-48 overflow-hidden">
-                                <img
-                                    src={competition.imageUrl}
-                                    alt={competition.title}
-                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                />
-                                <div className={`absolute inset-0 bg-gradient-to-t opacity-60`}></div>
-
-                                {/* Rank Badge */}
-                                <div className="absolute top-4 right-4 flex items-center gap-2 bg-white/95 backdrop-blur-sm px-3 py-2 rounded-full shadow-lg">
-                                    {getRankIcon(competition.rank)}
-                                    <span className="text-sm font-bold text-gray-900">{competition.rank}</span>
-                                </div>
-
-                                {/* Category Badge */}
-                                <div className={`absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold uppercase ${
-                                    competition.category === 'hackathon'
-                                        ? 'bg-purple-500 text-white'
-                                        : 'bg-green-500 text-white'
-                                }`}>
-                                    {competition.category}
-                                </div>
-                            </div>
-
-                            {/* Content */}
-                            <div className="p-6">
-                                <h3 className={`text-xl font-bold mb-2 line-clamp-2 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-                                    {competition.title}
-                                </h3>
-
-                                {/* Organizer and Date */}
-                                <div className="flex items-center gap-4 mb-3">
-                                    <div className="flex items-center gap-1">
-                                        <Users size={16} className={isDarkMode ? 'text-gray-400' : 'text-gray-500'} />
-                                        <span className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-                      {competition.organizer}
-                    </span>
-                                    </div>
-                                </div>
-
-                                <div className="flex items-center gap-1 mb-4">
-                                    <Calendar size={16} className={isDarkMode ? 'text-gray-400' : 'text-gray-500'} />
-                                    <span className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-                    {competition.date}
-                  </span>
-                                </div>
-
-                                <p className={`mb-4 text-sm line-clamp-3 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                                    {competition.description}
-                                </p>
-
-                                {/* Technologies */}
-                                <div className="flex flex-wrap gap-2 mb-4">
-                                    {competition.technologies.map((tech) => (
-                                        <span
-                                            key={tech}
-                                            className={`px-2 py-1 rounded-md text-xs font-medium ${
-                                                isDarkMode ? 'bg-gray-600 text-gray-200' : 'bg-gray-100 text-gray-700'
-                                            }`}
-                                        >
-                      {tech}
-                    </span>
-                                    ))}
-                                </div>
-
-                                {/* Achievements */}
-                                {competition.achievements && competition.achievements.length > 0 && (
-                                    <div className="mb-4">
-                                        <h4 className={`text-sm font-semibold mb-2 flex items-center gap-1 ${
-                                            isDarkMode ? 'text-gray-200' : 'text-gray-800'
-                                        }`}>
-                                            <Star size={14} className="text-yellow-500" />
-                                            Réalisations
-                                        </h4>
-                                        <ul className="space-y-1">
-                                            {competition.achievements.map((achievement, idx) => (
-                                                <li
-                                                    key={idx}
-                                                    className={`text-xs flex items-start gap-2 ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}
-                                                >
-                                                    <span className={`mt-1 ${isDarkMode ? 'text-blue-400' : 'text-blue-600'}`}>•</span>
-                                                    {achievement}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                )}
-
-                                {/* Certificate Link */}
-                                {competition.certificateUrl && competition.certificateUrl !== '#' && (
-                                    <a
-                                        href={competition.certificateUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className={`inline-flex items-center gap-2 text-sm font-medium transition-colors ${
-                                            isDarkMode
-                                                ? 'text-blue-400 hover:text-blue-300'
-                                                : 'text-blue-600 hover:text-blue-700'
-                                        }`}
-                                    >
-                                        <ExternalLink size={16} />
-                                        Voir le certificat
-                                    </a>
-                                )}
-                            </div>
-
-                            {/* Hover effect border */}
-                            <div className={`absolute inset-0 rounded-xl border-2 border-transparent group-hover:border-current transition-colors duration-300 ${
-                                isDarkMode ? 'group-hover:border-blue-400' : 'group-hover:border-blue-500'
-                            }`}></div>
-                        </div>
-                    ))}
-                </div>
-
-                {/* Empty State */}
-                {filteredCompetitions.length === 0 && (
-                    <div className="text-center py-12">
-                        <Trophy size={64} className={`mx-auto mb-4 ${isDarkMode ? 'text-gray-600' : 'text-gray-400'}`} />
-                        <p className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}>
-                            Aucune compétition trouvée pour ce filtre.
-                        </p>
-                    </div>
-                )}
-            </div>
-        </section>
-    );
+const categoryLabels = {
+  hackathon: 'Hackathon',
+  competition: 'Compétition',
+  soutenance: 'Soutenance',
+  concours: 'Concours',
 };
 
-export default CompetitionsSection;
+export default function CompetitionsSection({ isDarkMode }: CompetitionsSectionProps) {
+  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.08 });
+
+  return (
+    <section
+      id="competitions"
+      data-theme={isDarkMode ? 'dark' : 'light'}
+      className="section-shell section-soft overflow-hidden"
+    >
+      <SectionTechOrbit variant="journey" side="right" index="04" />
+      <div className="page-container relative z-10">
+        <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+          <div>
+            <p className="eyebrow">Parcours & distinctions</p>
+            <h2 className="section-heading">
+              Apprendre, livrer,
+              <span style={{ color: 'var(--accent)' }}> se dépasser.</span>
+            </h2>
+          </div>
+          <p className="section-intro lg:mb-1 lg:ml-auto">
+            Des expériences menées sous contrainte de temps, en équipe et face à des jurys :
+            l’endroit idéal pour transformer les compétences en résultats.
+          </p>
+        </div>
+
+        <div ref={ref} className="mt-12 grid gap-5 lg:grid-cols-3">
+          {competitions.map((competition, index) => (
+            <article
+              key={competition.id}
+              className={`group reveal interactive-card overflow-hidden rounded-[1.75rem] border ${
+                inView ? 'is-visible' : ''
+              }`}
+              style={{
+                borderColor: 'var(--line)',
+                background: 'var(--surface)',
+                transitionDelay: `${index * 110}ms`,
+              }}
+            >
+              <div className="relative h-56 overflow-hidden">
+                <img
+                  src={competition.imageUrl}
+                  alt={competition.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
+                <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.12em] text-slate-900">
+                  {categoryLabels[competition.category]}
+                </span>
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                  <span className="flex items-center gap-2 text-sm font-bold">
+                    <CalendarDays size={15} />
+                    {competition.date}
+                  </span>
+                  <span className="flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur-md">
+                    {index === 1 ? <Trophy size={14} /> : <Award size={14} />}
+                    {competition.rank}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-6">
+                <h3 className="display-font text-xl font-extrabold leading-tight">{competition.title}</h3>
+                <p className="mt-3 flex items-start gap-2 text-sm font-semibold" style={{ color: 'var(--muted)' }}>
+                  <Users size={16} className="mt-0.5 shrink-0" style={{ color: 'var(--accent)' }} />
+                  {competition.organizer}
+                </p>
+                <p className="mt-4 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+                  {competition.description}
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {competition.technologies.map((technology) => (
+                    <span key={technology} className="tag">{technology}</span>
+                  ))}
+                </div>
+
+                {competition.achievements?.[0] && (
+                  <div
+                    className="mt-5 flex items-start gap-3 rounded-xl border p-3.5 text-sm"
+                    style={{ borderColor: 'var(--line)', background: 'var(--accent-soft)' }}
+                  >
+                    <span
+                      className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full"
+                      style={{ background: 'var(--accent)', color: '#06120e' }}
+                    >
+                      <Check size={13} strokeWidth={3} />
+                    </span>
+                    <span>{competition.achievements[0]}</span>
+                  </div>
+                )}
+
+                {competition.certificateUrl && competition.certificateUrl !== '#' && (
+                  <a
+                    href={competition.certificateUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-bold"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    Voir le certificat
+                    <ExternalLink size={16} />
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

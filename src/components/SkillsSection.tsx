@@ -1,86 +1,127 @@
-import React from 'react';
+import { Code2, PenTool, ServerCog, Workflow } from 'lucide-react';
 import { skills } from '../data/skills';
 import { useInView } from '../hooks/useInView';
+import type { Skill } from '../types';
+import SectionTechOrbit from './SectionTechOrbit';
 
 interface SkillsSectionProps {
   isDarkMode: boolean;
 }
 
-const SkillsSection: React.FC<SkillsSectionProps> = ({ isDarkMode }) => {
-  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.2 });
-  // Group skills by category
-  const skillsByCategory = skills.reduce((acc, skill) => {
-    if (!acc[skill.category]) {
-      acc[skill.category] = [];
-    }
-    acc[skill.category].push(skill);
-    return acc;
-  }, {} as Record<string, typeof skills>);
+const categories: {
+  id: Skill['category'];
+  label: string;
+  description: string;
+  icon: typeof Code2;
+}[] = [
+  {
+    id: 'frontend',
+    label: 'Interfaces',
+    description: 'Des expériences web responsives, accessibles et efficaces.',
+    icon: Code2,
+  },
+  {
+    id: 'backend',
+    label: 'Applications & Data',
+    description: 'Des services robustes, structurés et connectés aux bonnes données.',
+    icon: ServerCog,
+  },
+  {
+    id: 'other',
+    label: 'DevOps & Cloud',
+    description: 'Automatisation, conteneurs et chaînes de livraison fiables.',
+    icon: Workflow,
+  },
+  {
+    id: 'design',
+    label: 'Produit & Design',
+    description: 'Des interfaces claires guidées par les usages et le contenu.',
+    icon: PenTool,
+  },
+];
 
-  const categoryTitles = {
-    frontend: "Frontend",
-    backend: "Backend",
-    design: "Design",
-    other: "Autres"
-  };
+const coreStack = ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins', 'Laravel', 'React', 'PostgreSQL'];
+
+export default function SkillsSection({ isDarkMode }: SkillsSectionProps) {
+  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.08 });
 
   return (
-    <section 
-      id="skills" 
-      className={`py-20 ${isDarkMode ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'}`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className={`text-3xl md:text-4xl font-bold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-            Mes compétences
-          </h2>
-          <div className={`w-24 h-1 mx-auto rounded ${isDarkMode ? 'bg-blue-500' : 'bg-blue-600'}`}></div>
-          <p className={`mt-4 max-w-2xl mx-auto ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-            J'ai de l'expérience avec un large éventail de technologies et d'outils DevOps et Cloud, du développement à l'automatisation, au déploiement et à l'exploitation des infrastructures.          </p>
-        </div>
-        
-        <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          {Object.entries(skillsByCategory).map(([category, categorySkills]) => (
-            <div key={category}>
-              <h3 className={`text-xl font-semibold mb-6 ${isDarkMode ? 'text-blue-400' : 'text-blue-600'}`}>
-                {categoryTitles[category as keyof typeof categoryTitles]}
-              </h3>
-              
-              <div className="space-y-5">
-                {categorySkills.map((skill, index) => (
-                  <div key={skill.name}>
-                    <div className="flex justify-between mb-1">
-                      <span className={isDarkMode ? 'text-gray-300' : 'text-gray-700'}>
-                        {skill.name}
-                      </span>
-                      <span className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                        {skill.level * 20}%
-                      </span>
-                    </div>
-                    <div 
-                      className={`w-full h-2 rounded-full overflow-hidden ${isDarkMode ? 'bg-gray-700' : 'bg-gray-200'}`}
-                    >
-                      <div 
-                        className={`h-full rounded-full transition-all duration-1000 ease-out ${
-                          category === 'frontend' ? 'bg-blue-500' :
-                          category === 'backend' ? 'bg-green-500' :
-                          category === 'design' ? 'bg-purple-500' : 'bg-yellow-500'
-                        }`}
-                        style={{
-                          width: inView ? `${skill.level * 20}%` : '0%',
-                          transitionDelay: `${index * 80}ms`,
-                        }}
-                      ></div>
-                    </div>
-                  </div>
+    <section id="skills" data-theme={isDarkMode ? 'dark' : 'light'} className="section-shell overflow-hidden">
+      <SectionTechOrbit variant="skills" side="left" index="05" />
+      <div className="page-container relative z-10">
+        <div className="grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+          <div>
+            <p className="eyebrow">Compétences</p>
+            <h2 className="section-heading">
+              Une stack complète,
+              <span style={{ color: 'var(--accent)' }}> un objectif simple.</span>
+            </h2>
+            <p className="section-intro">
+              Choisir les bons outils pour accélérer la livraison sans sacrifier la qualité,
+              la sécurité ou la maintenabilité.
+            </p>
+
+            <div
+              className="mt-9 rounded-[1.75rem] border p-6"
+              style={{ borderColor: 'var(--line)', background: 'var(--surface)' }}
+            >
+              <p className="text-xs font-extrabold uppercase tracking-[.14em]" style={{ color: 'var(--muted)' }}>
+                Stack principale
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                {coreStack.map((technology, index) => (
+                  <span
+                    key={technology}
+                    className="rounded-xl border px-3.5 py-2 text-sm font-bold"
+                    style={{
+                      borderColor: index < 5 ? 'color-mix(in srgb, var(--accent) 35%, var(--line))' : 'var(--line)',
+                      background: index < 5 ? 'var(--accent-soft)' : 'transparent',
+                      color: index < 5 ? 'var(--accent)' : 'var(--text)',
+                    }}
+                  >
+                    {technology}
+                  </span>
                 ))}
               </div>
             </div>
-          ))}
+          </div>
+
+          <div ref={ref} className="grid gap-4 sm:grid-cols-2">
+            {categories.map(({ id, label, description, icon: Icon }, index) => {
+              const categorySkills = skills.filter((skill) => skill.category === id);
+              return (
+                <article
+                  key={id}
+                  className={`reveal interactive-card rounded-[1.75rem] border p-6 ${inView ? 'is-visible' : ''}`}
+                  style={{
+                    borderColor: 'var(--line)',
+                    background: 'var(--surface)',
+                    transitionDelay: `${index * 100}ms`,
+                  }}
+                >
+                  <div
+                    className="grid h-12 w-12 place-items-center rounded-2xl"
+                    style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
+                  >
+                    <Icon size={23} />
+                  </div>
+                  <h3 className="display-font mt-5 text-xl font-extrabold">{label}</h3>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+                    {description}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-x-3 gap-y-2">
+                    {categorySkills.map((skill) => (
+                      <span key={skill.name} className="text-sm font-semibold">
+                        <span style={{ color: 'var(--accent)' }}>•</span> {skill.name}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default SkillsSection;
+}

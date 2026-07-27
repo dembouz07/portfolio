@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
@@ -6,52 +6,49 @@ import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
-import CompetitionsSection from "./components/Competitionssection.tsx";
+import CompetitionsSection from './components/Competitionssection';
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  // Check user's preferred color scheme or saved preference
-  useEffect(() => {
+  const [isDarkMode, setIsDarkMode] = useState(() => {
     const savedMode = localStorage.getItem('darkMode');
+    return savedMode !== null
+      ? savedMode === 'true'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
 
-    if (savedMode) {
-      setIsDarkMode(savedMode === 'true');
-    } else {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setIsDarkMode(prefersDark);
-    }
-  }, []);
-
-  // Save dark mode preference
   useEffect(() => {
     localStorage.setItem('darkMode', isDarkMode.toString());
-
-    // Apply dark mode class to the document
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', isDarkMode);
   }, [isDarkMode]);
 
-  const toggleDarkMode = () => {
-    setIsDarkMode(prev => !prev);
-  };
+  useEffect(() => {
+    if (!window.location.hash) return;
+
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView();
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   return (
-      <div className={isDarkMode ? 'dark' : ''}>
-        <Navbar isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
-        <main>
-          <HeroSection isDarkMode={isDarkMode} />
-          <AboutSection isDarkMode={isDarkMode} />
-          <ProjectsSection isDarkMode={isDarkMode} />
-          <CompetitionsSection isDarkMode={isDarkMode} />
-          <SkillsSection isDarkMode={isDarkMode} />
-          <ContactSection isDarkMode={isDarkMode} />
-        </main>
-        <Footer isDarkMode={isDarkMode} />
-      </div>
+    <div className={isDarkMode ? 'site-shell dark' : 'site-shell'}>
+      <a className="skip-link" href="#main-content">Aller au contenu</a>
+      <Navbar
+        isDarkMode={isDarkMode}
+        toggleDarkMode={() => setIsDarkMode((current) => !current)}
+      />
+      <main id="main-content">
+        <HeroSection isDarkMode={isDarkMode} />
+        <AboutSection isDarkMode={isDarkMode} />
+        <ProjectsSection isDarkMode={isDarkMode} />
+        <CompetitionsSection isDarkMode={isDarkMode} />
+        <SkillsSection isDarkMode={isDarkMode} />
+        <ContactSection isDarkMode={isDarkMode} />
+      </main>
+      <Footer isDarkMode={isDarkMode} />
+    </div>
   );
 }
 

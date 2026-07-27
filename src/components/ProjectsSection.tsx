@@ -1,141 +1,171 @@
-import React, { useState } from 'react';
-import { ExternalLink, Code } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, ExternalLink, Layers3 } from 'lucide-react';
 import { projects } from '../data/projects';
 import type { Project } from '../types';
 import { useInView } from '../hooks/useInView';
+import SectionTechOrbit from './SectionTechOrbit';
 
 interface ProjectsSectionProps {
   isDarkMode: boolean;
 }
 
-const ProjectCard: React.FC<{ project: Project; isDarkMode: boolean; index: number }> = ({ project, isDarkMode, index }) => {
-  const { ref, inView } = useInView<HTMLDivElement>();
+type FilterId = 'all' | 'web' | 'mobile' | 'cloud';
+
+const filters: { id: FilterId; label: string }[] = [
+  { id: 'all', label: 'Tous les projets' },
+  { id: 'web', label: 'Web' },
+  { id: 'mobile', label: 'Mobile' },
+  { id: 'cloud', label: 'DevOps & Data' },
+];
+
+function belongsToFilter(project: Project, filter: FilterId) {
+  if (filter === 'all') return true;
+  const tags = project.tags.map((tag) => tag.toLowerCase());
+  if (filter === 'mobile') return tags.some((tag) => ['mobile', 'ios', 'flutter'].includes(tag));
+  if (filter === 'cloud') {
+    return tags.some((tag) => ['elasticsearch', 'kibana', 'docker', 'aws', 'devops'].includes(tag));
+  }
+  return !tags.some((tag) => ['mobile', 'ios', 'flutter', 'elasticsearch', 'kibana'].includes(tag));
+}
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const { ref, inView } = useInView<HTMLElement>({ threshold: 0.08 });
+  const hasLink = Boolean(project.link && project.link !== '#');
+  const isFeatured = index === 0;
 
   return (
-    <div
+    <article
       ref={ref}
-      style={{ transitionDelay: `${(index % 3) * 120}ms` }}
-      className={`group overflow-hidden rounded-lg shadow-lg transform transition-all duration-700 ease-out hover:-translate-y-2 hover:shadow-2xl ${
-        inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-      } ${isDarkMode ? 'bg-gray-800' : 'bg-white'}`}
+      className={`group reveal interactive-card overflow-hidden rounded-[1.75rem] border ${
+        inView ? 'is-visible' : ''
+      } ${isFeatured ? 'md:col-span-2' : ''}`}
+      style={{
+        borderColor: 'var(--line)',
+        background: 'var(--surface)',
+        transitionDelay: `${Math.min(index, 3) * 90}ms`,
+      }}
     >
-      <div className="relative h-64 overflow-hidden">
-        <img
-          src={project.imageUrl}
-          alt={project.title}
-          loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-          <div className="p-4 w-full">
-            <div className="flex justify-end gap-3">
+      <div className={`grid h-full ${isFeatured ? 'md:grid-cols-[1.25fr_.75fr]' : ''}`}>
+        <div className={`relative overflow-hidden ${isFeatured ? 'min-h-[300px] md:min-h-[430px]' : 'h-64'}`}>
+          <img
+            src={project.imageUrl}
+            alt={`Aperçu du projet ${project.title}`}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+          />
+          <div
+            className="absolute inset-0 opacity-35 transition-opacity duration-500 group-hover:opacity-20"
+            style={{ background: 'linear-gradient(145deg, transparent 30%, #06120e)' }}
+          />
+          <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/35 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.12em] text-white backdrop-blur-md">
+            Projet {String(index + 1).padStart(2, '0')}
+          </span>
+        </div>
+
+        <div className="flex flex-col p-6 sm:p-7">
+          <div className="mb-5 flex flex-wrap gap-2">
+            {project.tags.slice(0, isFeatured ? 5 : 4).map((tag) => (
+              <span className="tag" key={tag}>{tag}</span>
+            ))}
+          </div>
+          <h3 className={`display-font font-extrabold leading-tight ${isFeatured ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>
+            {project.title}
+          </h3>
+          <p
+            className={`mt-4 text-sm leading-relaxed ${isFeatured ? '' : 'line-clamp-4'}`}
+            style={{ color: 'var(--muted)' }}
+          >
+            {project.description}
+          </p>
+
+          <div className="mt-auto pt-7">
+            {hasLink ? (
               <a
-                href={project.link || '#'}
-                className="p-2 rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 hover:scale-110 transition-all"
-                aria-label="View code"
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-bold transition-colors hover:opacity-70"
+                style={{ color: 'var(--accent)' }}
               >
-                <Code size={18} />
+                Voir le projet
+                <ArrowUpRight size={17} />
               </a>
-              <a
-                href={project.link || '#'}
-                className="p-2 rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 hover:scale-110 transition-all"
-                aria-label="View live project"
-              >
-                <ExternalLink size={18} />
-              </a>
-            </div>
+            ) : (
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em]" style={{ color: 'var(--muted)' }}>
+                <Layers3 size={15} />
+                Étude de cas
+              </span>
+            )}
           </div>
         </div>
       </div>
-
-      <div className="p-6">
-        <h3 className={`text-xl font-bold mb-2 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-          {project.title}
-        </h3>
-        <p className={`mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-          {project.description}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {project.tags.map(tag => (
-            <span
-              key={tag}
-              className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
-                isDarkMode ? 'bg-gray-700 text-gray-300' : 'bg-gray-100 text-gray-700'
-              }`}
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
+    </article>
   );
-};
+}
 
-const ProjectsSection: React.FC<ProjectsSectionProps> = ({ isDarkMode }) => {
-  const [activeFilter, setActiveFilter] = useState<string | null>(null);
-  
-  const allTags = Array.from(
-    new Set(projects.flatMap(project => project.tags))
-  );
-  
-  const filteredProjects = activeFilter
-    ? projects.filter(project => project.tags.includes(activeFilter))
-    : projects;
+export default function ProjectsSection({ isDarkMode }: ProjectsSectionProps) {
+  const [activeFilter, setActiveFilter] = useState<FilterId>('all');
+  const filteredProjects = projects.filter((project) => belongsToFilter(project, activeFilter));
 
   return (
-    <section 
-      id="projects" 
-      className={`py-20 ${isDarkMode ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-900'}`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className={`text-3xl md:text-4xl font-bold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-            Mes projets
-          </h2>
-          <div className={`w-24 h-1 mx-auto rounded ${isDarkMode ? 'bg-blue-500' : 'bg-blue-600'}`}></div>
-          <p className={`mt-4 max-w-2xl mx-auto ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-            Voici quelques-uns de mes projets récents. Chacun a été soigneusement conçu pour résoudre des problèmes spécifiques et offrir une expérience utilisateur exceptionnelle.
-          </p>
-        </div>
-        
-        {/* Filters */}
-        <div className="flex flex-wrap justify-center gap-3 mb-10">
-          <button
-            onClick={() => setActiveFilter(null)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-              activeFilter === null
-                ? (isDarkMode ? 'bg-blue-600 text-white' : 'bg-blue-500 text-white')
-                : (isDarkMode ? 'bg-gray-800 text-gray-300 hover:bg-gray-700' : 'bg-gray-200 text-gray-700 hover:bg-gray-300')
-            }`}
+    <section id="projects" data-theme={isDarkMode ? 'dark' : 'light'} className="section-shell overflow-hidden">
+      <SectionTechOrbit variant="projects" side="left" index="03" />
+      <div className="page-container relative z-10">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow">Projets sélectionnés</p>
+            <h2 className="section-heading">
+              Des idées transformées en
+              <span style={{ color: 'var(--accent)' }}> produits concrets.</span>
+            </h2>
+            <p className="section-intro">
+              Une sélection de plateformes web, d’applications métiers et de solutions
+              numériques conçues pour répondre à de vrais usages.
+            </p>
+          </div>
+          <a
+            href="https://github.com/dembouz07"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="button-secondary shrink-0 self-start md:self-auto"
           >
-            Tous
-          </button>
-          
-          {allTags.map(tag => (
-            <button
-              key={tag}
-              onClick={() => setActiveFilter(tag)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                activeFilter === tag
-                  ? (isDarkMode ? 'bg-blue-600 text-white' : 'bg-blue-500 text-white')
-                  : (isDarkMode ? 'bg-gray-800 text-gray-300 hover:bg-gray-700' : 'bg-gray-200 text-gray-700 hover:bg-gray-300')
-              }`}
-            >
-              {tag}
-            </button>
-          ))}
+            Voir mon GitHub
+            <ExternalLink size={17} />
+          </a>
         </div>
-        
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div
+          className="mt-10 flex max-w-full gap-2 overflow-x-auto rounded-2xl border p-1.5 sm:inline-flex"
+          style={{ borderColor: 'var(--line)', background: 'var(--surface)' }}
+          role="group"
+          aria-label="Filtrer les projets"
+        >
+          {filters.map((filter) => {
+            const active = activeFilter === filter.id;
+            return (
+              <button
+                type="button"
+                key={filter.id}
+                onClick={() => setActiveFilter(filter.id)}
+                aria-pressed={active}
+                className="shrink-0 rounded-xl px-4 py-2.5 text-sm font-bold transition-all"
+                style={{
+                  background: active ? 'var(--text)' : 'transparent',
+                  color: active ? 'var(--bg)' : 'var(--muted)',
+                }}
+              >
+                {filter.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-9 grid gap-5 md:grid-cols-2" aria-live="polite">
           {filteredProjects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} isDarkMode={isDarkMode} index={index} />
+            <ProjectCard key={`${activeFilter}-${project.id}`} project={project} index={index} />
           ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default ProjectsSection;
+}

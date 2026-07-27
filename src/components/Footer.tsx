@@ -1,89 +1,53 @@
-import React from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Github, Linkedin } from 'lucide-react';
 
 interface FooterProps {
   isDarkMode: boolean;
 }
 
-const Footer: React.FC<FooterProps> = ({ isDarkMode }) => {
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
-
+export default function Footer({ isDarkMode }: FooterProps) {
   return (
-      <footer
-          className={`py-10 ${isDarkMode ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-900'}`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between">
-            <div className="mb-4 md:mb-0">
-              <a href="#home" className="text-2xl font-bold">
-                Portfolio
-              </a>
-              <p className={`mt-2 ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-                © {new Date().getFullYear()} Ousseynou Faye. All rights reserved.
-              </p>
-            </div>
-
-            <div className="flex items-center space-x-6">
-              <nav className="hidden md:flex space-x-6">
-                <a
-                    href="#home"
-                    className={`hover:underline ${isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
-                >
-                  Home
-                </a>
-                <a
-                    href="#about"
-                    className={`hover:underline ${isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
-                >
-                  About
-                </a>
-                <a
-                    href="#projects"
-                    className={`hover:underline ${isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
-                >
-                  Projects
-                </a>
-                <a
-                    href="#competitions"
-                    className={`hover:underline ${isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
-                >
-                  Competitions
-                </a>
-                <a
-                    href="#skills"
-                    className={`hover:underline ${isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
-                >
-                  Skills
-                </a>
-                <a
-                    href="#contact"
-                    className={`hover:underline ${isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
-                >
-                  Contact
-                </a>
-              </nav>
-
-              <button
-                  onClick={scrollToTop}
-                  className={`p-3 rounded-full transition-colors ${
-                      isDarkMode
-                          ? 'bg-gray-700 hover:bg-gray-600 text-white'
-                          : 'bg-gray-200 hover:bg-gray-300 text-gray-800'
-                  }`}
-                  aria-label="Scroll to top"
-              >
-                <ArrowUp size={20} />
-              </button>
-            </div>
+    <footer data-theme={isDarkMode ? 'dark' : 'light'} className="border-t py-8" style={{ borderColor: 'var(--line)' }}>
+      <div className="page-container flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <span
+            className="display-font grid h-10 w-10 place-items-center rounded-xl text-sm font-extrabold"
+            style={{ background: 'var(--text)', color: 'var(--bg)' }}
+          >
+            OF
+          </span>
+          <div>
+            <p className="display-font text-sm font-extrabold">Ousseynou Faye</p>
+            <p className="text-xs" style={{ color: 'var(--muted)' }}>
+              © {new Date().getFullYear()} · Conçu avec soin à Dakar
+            </p>
           </div>
         </div>
-      </footer>
-  );
-};
 
-export default Footer;
+        <div className="flex items-center gap-2">
+          <a
+            href="https://github.com/dembouz07"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="icon-button"
+            aria-label="GitHub"
+          >
+            <Github size={17} />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/ousseynou-faye-489725325/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="icon-button"
+            aria-label="LinkedIn"
+          >
+            <Linkedin size={17} />
+          </a>
+          <a href="#home" className="button-secondary ml-1 min-h-[44px] px-4" aria-label="Revenir en haut">
+            Haut de page
+            <ArrowUp size={16} />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
