@@ -2,6 +2,15 @@ import type { Project } from '../types';
 
 export const projects: Project[] = [
   {
+    id: 9,
+    title: 'Check Performance — QCM & soft skills',
+    description:
+      'Plateforme d’évaluation et de développement des compétences pensée pour trois publics : un espace d’apprentissage gratuit pour les élèves, des outils de création et de suivi de QCM pour les formateurs, et un parcours soft skills dédié aux entreprises.',
+    tags: ['React', 'Vite', 'QCM', 'Responsive design'],
+    imageUrl: '/assets/check-performance.png',
+    link: 'https://qcm-nine.vercel.app/',
+  },
+  {
     id: 8,
     title: 'Clean & Net — Application mobile',
     description:
