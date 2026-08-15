@@ -4,6 +4,8 @@ export interface Project {
   description: string;
   tags: string[];
   imageUrl: string;
+  imageWidth?: number;
+  imageHeight?: number;
   link?: string;
 }
 

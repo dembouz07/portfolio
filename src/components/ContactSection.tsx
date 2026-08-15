@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import emailjs from '@emailjs/browser';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -45,6 +44,7 @@ export default function ContactSection({ isDarkMode }: ContactSectionProps) {
     setSubmitStatus(null);
 
     try {
+      const { default: emailjs } = await import('@emailjs/browser');
       await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
@@ -69,6 +69,7 @@ export default function ContactSection({ isDarkMode }: ContactSectionProps) {
   return (
     <section
       id="contact"
+      aria-labelledby="contact-title"
       data-theme={isDarkMode ? 'dark' : 'light'}
       className="section-shell section-soft relative overflow-hidden"
     >
@@ -76,9 +77,9 @@ export default function ContactSection({ isDarkMode }: ContactSectionProps) {
       <div className="page-container relative z-10">
         <div className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">Contact</p>
-          <h2 className="section-heading mx-auto">
-            Construisons quelque chose
-            <span style={{ color: 'var(--accent)' }}> de fiable.</span>
+          <h2 id="contact-title" className="section-heading mx-auto">
+            Un projet DevOps ou Cloud AWS ?
+            <span style={{ color: 'var(--accent)' }}> Construisons-le ensemble.</span>
           </h2>
           <p className="section-intro mx-auto">
             Une mission, une opportunité ou simplement une idée à challenger ?

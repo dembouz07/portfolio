@@ -20,6 +20,7 @@ export default function CompetitionsSection({ isDarkMode }: CompetitionsSectionP
   return (
     <section
       id="competitions"
+      aria-labelledby="journey-title"
       data-theme={isDarkMode ? 'dark' : 'light'}
       className="section-shell section-soft overflow-hidden"
     >
@@ -28,7 +29,7 @@ export default function CompetitionsSection({ isDarkMode }: CompetitionsSectionP
         <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
           <div>
             <p className="eyebrow">Parcours & distinctions</p>
-            <h2 className="section-heading">
+            <h2 id="journey-title" className="section-heading">
               Apprendre, livrer,
               <span style={{ color: 'var(--accent)' }}> se dépasser.</span>
             </h2>
@@ -55,8 +56,9 @@ export default function CompetitionsSection({ isDarkMode }: CompetitionsSectionP
               <div className="relative h-56 overflow-hidden">
                 <img
                   src={competition.imageUrl}
-                  alt={competition.title}
+                  alt={`${competition.title} — ${competition.organizer}, ${competition.date}`}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />

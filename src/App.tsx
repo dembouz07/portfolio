@@ -9,17 +9,25 @@ import Footer from './components/Footer';
 import CompetitionsSection from './components/Competitionssection';
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const savedMode = localStorage.getItem('darkMode');
-    return savedMode !== null
-      ? savedMode === 'true'
-      : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isThemeInitialized, setIsThemeInitialized] = useState(false);
 
   useEffect(() => {
+    const savedMode = localStorage.getItem('darkMode');
+    setIsDarkMode(
+      savedMode !== null
+        ? savedMode === 'true'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches,
+    );
+    setIsThemeInitialized(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isThemeInitialized) return;
+
     localStorage.setItem('darkMode', isDarkMode.toString());
     document.documentElement.classList.toggle('dark', isDarkMode);
-  }, [isDarkMode]);
+  }, [isDarkMode, isThemeInitialized]);
 
   useEffect(() => {
     if (!window.location.hash) return;

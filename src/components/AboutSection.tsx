@@ -9,17 +9,17 @@ interface AboutSectionProps {
 const expertise = [
   {
     icon: GitBranch,
-    title: 'Livraison continue',
+    title: 'Pipelines CI/CD',
     text: 'Des pipelines CI/CD lisibles, rapides et fiables, de la validation au déploiement.',
   },
   {
     icon: CloudCog,
-    title: 'Infrastructure Cloud',
+    title: 'Infrastructure Cloud AWS',
     text: 'Des environnements AWS automatisés avec Terraform, Ansible et une approche IaC.',
   },
   {
     icon: ShieldCheck,
-    title: 'Fiabilité & sécurité',
+    title: 'Observabilité & sécurité',
     text: 'Observabilité, résilience et bonnes pratiques intégrées dès la conception.',
   },
 ];
@@ -28,19 +28,24 @@ export default function AboutSection({ isDarkMode }: AboutSectionProps) {
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.1 });
 
   return (
-    <section id="about" data-theme={isDarkMode ? 'dark' : 'light'} className="section-shell section-soft overflow-hidden">
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      data-theme={isDarkMode ? 'dark' : 'light'}
+      className="section-shell section-soft overflow-hidden"
+    >
       <SectionTechOrbit variant="about" side="right" index="02" />
       <div ref={ref} className={`page-container relative z-10 reveal ${inView ? 'is-visible' : ''}`}>
         <div className="grid gap-14 lg:grid-cols-[.88fr_1.12fr] lg:items-start lg:gap-20">
           <div className="lg:sticky lg:top-28">
             <p className="eyebrow">À propos</p>
-            <h2 className="section-heading">
-              Du code à la production,
-              <span style={{ color: 'var(--accent)' }}> je relie les mondes.</span>
+            <h2 id="about-title" className="section-heading">
+              Du développement full stack
+              <span style={{ color: 'var(--accent)' }}> au DevOps et au Cloud AWS.</span>
             </h2>
             <p className="section-intro">
-              Mon parcours de développeur full stack me permet de comprendre les besoins
-              applicatifs avant de concevoir l’infrastructure qui les porte.
+              Basé à Dakar, je relie les besoins applicatifs aux infrastructures qui les portent :
+              automatisation CI/CD, conteneurisation, Infrastructure as Code et observabilité.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">

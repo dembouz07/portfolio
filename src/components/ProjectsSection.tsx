@@ -50,7 +50,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <img
             src={project.imageUrl}
             alt={`Aperçu du projet ${project.title}`}
+            width={project.imageWidth}
+            height={project.imageHeight}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
           />
           <div
@@ -84,6 +87,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Voir le projet ${project.title}`}
                 className="inline-flex items-center gap-2 text-sm font-bold transition-colors hover:opacity-70"
                 style={{ color: 'var(--accent)' }}
               >
@@ -108,19 +112,24 @@ export default function ProjectsSection({ isDarkMode }: ProjectsSectionProps) {
   const filteredProjects = projects.filter((project) => belongsToFilter(project, activeFilter));
 
   return (
-    <section id="projects" data-theme={isDarkMode ? 'dark' : 'light'} className="section-shell overflow-hidden">
+    <section
+      id="projects"
+      aria-labelledby="projects-title"
+      data-theme={isDarkMode ? 'dark' : 'light'}
+      className="section-shell overflow-hidden"
+    >
       <SectionTechOrbit variant="projects" side="left" index="03" />
       <div className="page-container relative z-10">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">Projets sélectionnés</p>
-            <h2 className="section-heading">
-              Des idées transformées en
-              <span style={{ color: 'var(--accent)' }}> produits concrets.</span>
+            <h2 id="projects-title" className="section-heading">
+              Projets DevOps, cloud
+              <span style={{ color: 'var(--accent)' }}> et applications web.</span>
             </h2>
             <p className="section-intro">
               Une sélection de plateformes web, d’applications métiers et de solutions
-              numériques conçues pour répondre à de vrais usages.
+              d’observabilité conçues pour répondre à des usages concrets.
             </p>
           </div>
           <a

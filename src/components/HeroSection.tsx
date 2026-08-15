@@ -7,6 +7,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import TechConstellation from './TechConstellation';
+import { projects } from '../data/projects';
 
 interface HeroSectionProps {
   isDarkMode: boolean;
@@ -16,6 +17,7 @@ export default function HeroSection({ isDarkMode }: HeroSectionProps) {
   return (
     <section
       id="home"
+      aria-labelledby="hero-title"
       data-theme={isDarkMode ? 'dark' : 'light'}
       className="hero-tech-shell relative flex min-h-screen items-center overflow-hidden pb-14 pt-28 lg:pt-24"
     >
@@ -35,18 +37,22 @@ export default function HeroSection({ isDarkMode }: HeroSectionProps) {
               Disponible pour de nouveaux défis
             </div>
 
-            <p className="eyebrow mb-5">01 · Bonjour, moi c’est Ousseynou</p>
-            <h1 className="display-font max-w-3xl text-[clamp(3.35rem,6.2vw,6.1rem)] font-extrabold leading-[0.94]">
-              Je construis le
+            <p className="eyebrow mb-5">01 · Ousseynou Faye</p>
+            <h1
+              id="hero-title"
+              className="display-font max-w-4xl text-[clamp(2.9rem,5.7vw,5.7rem)] font-extrabold leading-[0.96]"
+            >
+              Développeur DevOps
+              {' '}
               <span className="block" style={{ color: 'var(--accent)' }}>
-                cloud qui tient.
+                & Cloud AWS à Dakar.
               </span>
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-relaxed sm:text-xl" style={{ color: 'var(--muted)' }}>
-              Développeur <strong style={{ color: 'var(--text)' }}>DevOps & Cloud AWS</strong> à Dakar.
-              J’automatise les livraisons et conçois des infrastructures sécurisées,
-              observables et prêtes à évoluer.
+              Je construis le cloud qui tient : pipelines <strong style={{ color: 'var(--text)' }}>CI/CD</strong>,
+              infrastructures AWS, conteneurs Docker et automatisation avec Terraform.
+              Des systèmes sécurisés, observables et prêts à évoluer.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -104,9 +110,11 @@ export default function HeroSection({ isDarkMode }: HeroSectionProps) {
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.8rem]">
                 <img
                   src="/assets/ouz.jpeg"
-                  alt="Portrait d’Ousseynou Faye"
+                  alt="Ousseynou Faye, développeur DevOps et Cloud AWS à Dakar"
+                  width="864"
+                  height="1080"
                   className="h-full w-full object-cover object-[center_30%] transition-transform duration-700 hover:scale-[1.025]"
-                  fetchPriority="high"
+                  decoding="async"
                 />
                 <div
                   className="absolute inset-x-0 bottom-0 h-2/5"
@@ -134,7 +142,7 @@ export default function HeroSection({ isDarkMode }: HeroSectionProps) {
         >
           {[
             ['4+', 'années dans l’IT'],
-            ['8', 'projets présentés'],
+            [String(projects.length), 'projets présentés'],
             ['3', 'challenges majeurs'],
             ['100%', 'orienté fiabilité'],
           ].map(([value, label], index) => (

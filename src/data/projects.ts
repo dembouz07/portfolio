@@ -7,7 +7,9 @@ export const projects: Project[] = [
     description:
       'Plateforme d’évaluation et de développement des compétences pensée pour trois publics : un espace d’apprentissage gratuit pour les élèves, des outils de création et de suivi de QCM pour les formateurs, et un parcours soft skills dédié aux entreprises.',
     tags: ['React', 'Vite', 'QCM', 'Responsive design'],
-    imageUrl: '/assets/check-performance.png',
+    imageUrl: '/assets/check-performance-qcm.webp',
+    imageWidth: 1440,
+    imageHeight: 900,
     link: 'https://qcm-nine.vercel.app/',
   },
   {
@@ -16,7 +18,9 @@ export const projects: Project[] = [
     description:
       'Application iOS/iPad de nettoyage à la demande. Côté client : besoin, devis instantané, signature électronique, suivi des interventions et factures. Côté intervenant : missions géolocalisées, pointage, photos avant/après et contrôle qualité assisté par IA.',
     tags: ['Mobile', 'iOS', 'App Store'],
-    imageUrl: '/assets/mobile.png',
+    imageUrl: '/assets/clean-net-app-mobile.webp',
+    imageWidth: 1440,
+    imageHeight: 758,
     link: 'https://apps.apple.com/sn/app/clean-et-net/id6778542126?l=fr-FR',
   },
   {
@@ -25,7 +29,9 @@ export const projects: Project[] = [
     description:
       'Site vitrine pour une entreprise de nettoyage en Île-de-France. Il présente les services, les secteurs d’intervention, une méthode claire en trois étapes et un parcours simple de demande de devis ou de rappel.',
     tags: ['WordPress', 'PHP', 'CSS', 'JavaScript'],
-    imageUrl: '/assets/image.png',
+    imageUrl: '/assets/clean-net-site.webp',
+    imageWidth: 1440,
+    imageHeight: 758,
     link: 'https://www.cleanetnet.fr/',
   },
   {
@@ -34,7 +40,9 @@ export const projects: Project[] = [
     description:
       'Plateforme web premium pour un organisme de formation. Catalogue, formats pédagogiques, méthode en cinq étapes et demande de devis ont été organisés pour rendre l’offre claire et faciliter la conversion.',
     tags: ['WordPress', 'PHP', 'CSS', 'RGPD'],
-    imageUrl: '/assets/Acaderym.png',
+    imageUrl: '/assets/acaderym-formation.webp',
+    imageWidth: 1440,
+    imageHeight: 756,
     link: 'https://acaderym.com/',
   },
   {

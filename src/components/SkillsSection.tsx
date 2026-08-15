@@ -46,15 +46,20 @@ export default function SkillsSection({ isDarkMode }: SkillsSectionProps) {
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.08 });
 
   return (
-    <section id="skills" data-theme={isDarkMode ? 'dark' : 'light'} className="section-shell overflow-hidden">
+    <section
+      id="skills"
+      aria-labelledby="skills-title"
+      data-theme={isDarkMode ? 'dark' : 'light'}
+      className="section-shell overflow-hidden"
+    >
       <SectionTechOrbit variant="skills" side="left" index="05" />
       <div className="page-container relative z-10">
         <div className="grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
           <div>
             <p className="eyebrow">Compétences</p>
-            <h2 className="section-heading">
-              Une stack complète,
-              <span style={{ color: 'var(--accent)' }}> un objectif simple.</span>
+            <h2 id="skills-title" className="section-heading">
+              Compétences DevOps, AWS
+              <span style={{ color: 'var(--accent)' }}> et développement full stack.</span>
             </h2>
             <p className="section-intro">
               Choisir les bons outils pour accélérer la livraison sans sacrifier la qualité,
