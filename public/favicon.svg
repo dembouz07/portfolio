@@ -1,5 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="18" fill="#081412"/>
-  <path d="M18 18h28v28H18z" fill="none" stroke="#68edbb" stroke-width="3"/>
-  <path d="M25 39V25h8.5a6 6 0 0 1 0 12H29" fill="none" stroke="#f3f7f4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Monogramme OF — Ousseynou Faye</title>
+  <defs>
+    <linearGradient id="background" x1="8" y1="6" x2="57" y2="59" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10231f"/>
+      <stop offset="1" stop-color="#05090d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="9" y1="14" x2="35" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7af4c7"/>
+      <stop offset="1" stop-color="#49dca9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#background)"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
+  <path
+    d="M31 14h-7C14.5 14 9 21.2 9 32s5.5 18 15 18h7"
+    fill="none"
+    stroke="url(#accent)"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M31 14v36M31 14h21M31 31h15"
+    fill="none"
+    stroke="#f5fcfa"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="51" cy="49" r="5" fill="#62e9b8"/>
+  <circle cx="51" cy="49" r="1.6" fill="#07110f"/>
 </svg>

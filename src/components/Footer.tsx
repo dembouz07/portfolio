@@ -1,4 +1,5 @@
 import { ArrowUp, Github, Linkedin } from 'lucide-react';
+import BrandMark from './BrandMark';
 
 interface FooterProps {
   isDarkMode: boolean;
@@ -9,12 +10,7 @@ export default function Footer({ isDarkMode }: FooterProps) {
     <footer data-theme={isDarkMode ? 'dark' : 'light'} className="border-t py-8" style={{ borderColor: 'var(--line)' }}>
       <div className="page-container flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <span
-            className="display-font grid h-10 w-10 place-items-center rounded-xl text-sm font-extrabold"
-            style={{ background: 'var(--text)', color: 'var(--bg)' }}
-          >
-            OF
-          </span>
+          <BrandMark className="h-10 w-10 rounded-xl shadow-sm" />
           <div>
             <p className="display-font text-sm font-extrabold">Ousseynou Faye</p>
             <p className="text-xs" style={{ color: 'var(--muted)' }}>

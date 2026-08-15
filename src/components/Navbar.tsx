@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import type { NavItem } from '../types';
+import BrandMark from './BrandMark';
 
 const navItems: NavItem[] = [
   { label: 'Accueil', href: '#home' },
@@ -77,13 +78,13 @@ export default function Navbar({ isDarkMode, toggleDarkMode }: NavbarProps) {
       }}
     >
       <div className="page-container flex h-[76px] items-center justify-between">
-        <a href="#home" className="group flex items-center gap-3" onClick={closeMenu} aria-label="Accueil">
-          <span
-            className="display-font grid h-10 w-10 place-items-center rounded-xl text-sm font-extrabold transition-transform duration-300 group-hover:-rotate-6"
-            style={{ background: 'var(--text)', color: 'var(--bg)' }}
-          >
-            OF
-          </span>
+        <a
+          href="#home"
+          className="group flex min-h-11 min-w-11 items-center gap-3"
+          onClick={closeMenu}
+          aria-label="Ousseynou Faye — Accueil"
+        >
+          <BrandMark className="h-10 w-10 rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-105" />
           <span className="hidden leading-tight sm:block">
             <span className="display-font block text-sm font-extrabold">Ousseynou Faye</span>
             <span className="block text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--muted)' }}>
