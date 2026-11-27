@@ -80,7 +80,7 @@ export default function HeroSection({ isDarkMode }: HeroSectionProps) {
                 <Github size={18} />
               </a>
               <a
-                href="https://www.linkedin.com/in/ousseynou-faye-489725325/"
+                href="https://www.linkedin.com/in/ousseynou-faye-581169450/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="icon-button"
@@ -88,7 +88,7 @@ export default function HeroSection({ isDarkMode }: HeroSectionProps) {
               >
                 <Linkedin size={18} />
               </a>
-              <a href="mailto:ousinfaye4@gmail.com" className="icon-button" aria-label="E-mail">
+              <a href="mailto:fayeouz4@gmail.com" className="icon-button" aria-label="E-mail">
                 <Mail size={18} />
               </a>
               <span className="ml-2 inline-flex items-center gap-2 text-sm font-medium" style={{ color: 'var(--muted)' }}>
