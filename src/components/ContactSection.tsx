@@ -165,7 +165,7 @@ export default function ContactSection({ isDarkMode }: ContactSectionProps) {
                 <Github size={18} />
               </a>
               <a
-                href="https://www.linkedin.com/in/ousseynou-faye-489725325/"
+                href="https://www.linkedin.com/in/ousseynou-faye-581169450/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="grid h-11 w-11 place-items-center rounded-full border border-current/15 transition-transform hover:-translate-y-1"
