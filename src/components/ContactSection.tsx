@@ -118,11 +118,11 @@ export default function ContactSection({ isDarkMode }: ContactSectionProps) {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-xs font-bold uppercase tracking-[.1em] opacity-55">E-mail</span>
-                  <span className="block truncate text-sm font-bold">ousinfaye4@gmail.com</span>
+                  <span className="block truncate text-sm font-bold">fayeouz84@gmail.com</span>
                 </span>
               </a>
               <a
-                href="tel:+221786520284"
+                href="tel:+221774006235"
                 className="flex items-center gap-4 rounded-2xl border p-4 transition-transform hover:translate-x-1"
                 style={{ borderColor: 'color-mix(in srgb, currentColor 12%, transparent)' }}
               >
@@ -134,7 +134,7 @@ export default function ContactSection({ isDarkMode }: ContactSectionProps) {
                 </span>
                 <span>
                   <span className="block text-xs font-bold uppercase tracking-[.1em] opacity-55">Téléphone</span>
-                  <span className="block text-sm font-bold">+221 78 652 02 84</span>
+                  <span className="block text-sm font-bold">+221 77 400 62 35</span>
                 </span>
               </a>
               <div
