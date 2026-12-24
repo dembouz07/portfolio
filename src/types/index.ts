@@ -7,6 +7,7 @@ export interface Project {
   imageWidth?: number;
   imageHeight?: number;
   link?: string;
+  status?: string;
 }
 
 export interface Skill {
