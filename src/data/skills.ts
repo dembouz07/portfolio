@@ -8,16 +8,18 @@ export const skills: Skill[] = [
   { name: "React", level: 3, category: "frontend" },
   { name: "JavaScript", level: 2, category: "frontend" },
   { name: "TypeScript", level: 2, category: "frontend" },
-  { name: "Flutter", level: 1, category: "frontend" },
+  { name: "React Native", level: 1, category: "frontend" },
 
 
   // Backend
   { name: "Laravel", level: 4, category: "backend" },
+  { name: "Express", level: 3, category: "backend" },
   { name: "C#", level: 4, category: "backend" },
   { name: "Php", level: 4, category: "backend" },
   { name: "Java", level: 4, category: "backend" },
   { name: "Oracle", level: 4, category: "backend" },
   { name: "PostgreSQL", level: 3, category: "backend" },
+  { name: "MongoDB", level: 3, category: "backend" },
   { name: "API REST", level: 3, category: "backend" },
 
   // Design
@@ -34,6 +36,7 @@ export const skills: Skill[] = [
   { name: "AWS", level: 3, category: "other" },
   { name: "Jenkins", level: 2, category: "other" },
   { name: "SonarQube", level: 2, category: "other" },
+  { name: "Qodana", level: 2, category: "other" },
   { name: "Kubernetes", level: 1, category: "other" },
   { name: "Terraform", level: 1, category: "other" },
   { name: "Ansible", level: 1, category: "other" },
