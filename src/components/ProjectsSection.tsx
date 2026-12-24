@@ -63,6 +63,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/35 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.12em] text-white backdrop-blur-md">
             Projet {String(index + 1).padStart(2, '0')}
           </span>
+          {project.status && (
+            <span className="absolute right-4 top-4 rounded-full bg-amber-300 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.12em] text-black">
+              {project.status}
+            </span>
+          )}
         </div>
 
         <div className="flex flex-col p-6 sm:p-7">

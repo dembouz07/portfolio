@@ -7,6 +7,7 @@ export interface Project {
   imageWidth?: number;
   imageHeight?: number;
   link?: string;
+  status?: string;
 }
 
 export interface Skill {
@@ -30,12 +31,14 @@ export interface Competition {
   id: number;
   title: string;
   organizer: string;
-  date: string;
+  date?: string;
   rank: string;
-  category: 'hackathon' | 'competition' | 'soutenance' | 'concours';
+  category: 'hackathon' | 'competition' | 'soutenance' | 'concours' | 'certification';
   description: string;
   technologies: string[];
   achievements?: string[];
   imageUrl: string;
+  imageWidth?: number;
+  imageHeight?: number;
   certificateUrl?: string;
 }

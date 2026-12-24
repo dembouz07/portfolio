@@ -2,6 +2,19 @@ import type { Competition } from '../types';
 
 export const competitions: Competition[] = [
   {
+    id: 4,
+    title: 'AWS Certified Cloud Practitioner',
+    organizer: 'Amazon Web Services',
+    rank: 'Foundational',
+    category: 'certification',
+    description:
+      'Certification officielle AWS de niveau Foundational, qui valide les connaissances essentielles du Cloud AWS : concepts du cloud, sécurité et conformité, services principaux, facturation et tarification.',
+    technologies: ['AWS', 'Cloud', 'Sécurité', 'Facturation'],
+    imageUrl: '/assets/aws-cloud-practitioner.webp',
+    imageWidth: 997,
+    imageHeight: 1270,
+  },
+  {
     id: 1,
     title: 'Mémoire de fin de cycle',
     organizer: 'Institut Supérieur d’Informatique',

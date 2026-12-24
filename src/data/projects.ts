@@ -2,6 +2,29 @@ import type { Project } from '../types';
 
 export const projects: Project[] = [
   {
+    id: 11,
+    title: 'PHOENIX — Logiciels, Cloud & DevOps',
+    description:
+      'Site professionnel de PHOENIX, qui accompagne les entreprises de Dakar et du Sénégal en développement logiciel sur mesure, Cloud et DevOps. Il présente les services, les solutions, les réalisations, l’équipe et un blog, avec un parcours direct vers la demande de devis.',
+    tags: ['React', 'Vite', 'Tailwind CSS', 'Responsive design'],
+    imageUrl: '/assets/phoenix.webp',
+    imageWidth: 1440,
+    imageHeight: 758,
+    link: 'https://www.phoenix.sn/',
+  },
+  {
+    id: 10,
+    title: 'LimTay — Caisse web & gestion de boutique',
+    description:
+      'Caisse web pour les commerçants du Sénégal : ventes en F CFA, stock, crédits clients et commandes en ligne. La caisse continue de fonctionner hors connexion une fois le catalogue chargé.',
+    tags: ['Application web', 'Point de vente', 'Mode hors ligne', 'Cloudflare'],
+    imageUrl: '/assets/limtay.webp',
+    imageWidth: 1440,
+    imageHeight: 810,
+    link: 'https://limtay.ousseynoufayeisidk.workers.dev/',
+    status: 'En phase de test',
+  },
+  {
     id: 9,
     title: 'Check Performance — QCM & soft skills',
     description:
